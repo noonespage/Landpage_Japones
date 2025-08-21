@@ -1,0 +1,246 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Cores principais */
+:root {
+    --rosa-salmao: #F4A896;
+    --marrom-claro: #A67B5B;
+    --marrom-escuro: #5C4033;
+    --vermelho: #D7263D;
+    --branco: #FFFFFF;
+}
+
+/* Corpo da página */
+body {
+    background-color: var(--marrom-claro);
+    color: var(--branco);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* Container centralizado */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* Header */
+header {
+    background-color: var(--marrom-escuro);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+header .logo {
+    font-size: 2.5rem;
+    color: var(--rosa-salmao);
+    display: inline-block;
+    font-weight: 900;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    float: right;
+}
+
+header nav ul li a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s;
+    font-size: 1.1rem;
+}
+
+header nav ul li a:hover {
+    color: var(--vermelho);
+}
+
+/* Hero Section */
+.hero {
+    background-image: url('hero-sushi.jpg'); /* Imagem principal */
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 180px 20px;
+    color: var(--branco);
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(92,64,51,0.5); /* overlay marrom escuro translúcido */
+    z-index: 1;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    font-weight: 900;
+    text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+    transition: transform 0.5s;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+.hero h2:hover {
+    transform: scale(1.05);
+}
+
+.btn {
+    background-color: var(--rosa-salmao);
+    color: var(--marrom-escuro);
+    padding: 15px 35px;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s, color 0.3s, transform 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    transform: scale(1.05);
+}
+
+/* Seções */
+section {
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    transition: all 0.5s;
+}
+
+section h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: var(--rosa-salmao);
+    position: relative;
+}
+
+section h2::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background-color: var(--vermelho);
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Cardápio / Pratos */
+.pratos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-top: 50px;
+}
+
+.prato {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    width: 280px;
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+}
+
+.prato:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 20px 30px rgba(0,0,0,0.5);
+}
+
+.prato img {
+    width: 100%;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.prato h3 {
+    font-size: 1.3rem;
+    color: var(--rosa-salmao);
+    transition: color 0.3s;
+}
+
+.prato:hover h3 {
+    color: var(--vermelho);
+}
+
+/* Contato */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form input, form textarea {
+    padding: 15px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+}
+
+form button {
+    background-color: var(--rosa-salmao);
+    color: var(--marrom-escuro);
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+}
+
+form button:hover {
+    background-color: var(--vermelho);
+    color: var(--branco);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background-color: var(--marrom-escuro);
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer .social a {
+    color: var(--rosa-salmao);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+footer .social a:hover {
+    color: var(--vermelho);
+}
